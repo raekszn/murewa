@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: "Georgia", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f5f5f5;
+      overflow-y: auto;
+    }
+
+    .letter {
+      background: rgba(0, 0, 0, 0.55);
+      max-width: 720px;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      animation: fadeIn 2.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 30px;
+      color: #ffb6c1;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+      color: #eaeaea;
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-size: 19px;
+      text-align: right;
+      color: #ffd1dc;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 15px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="song" autoplay loop>
+    <source src="romantic-homicide.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="letter">
+    <h1>For You</h1>
+
+    <p>
+      I’ve rewritten this a hundred times in my head, because there’s no easy
+      way to say goodbye to someone who once meant everything to you.
+    </p>
+
+    <p>
+      Loving you was never a mistake. Not even for a second. You came into my
+      life and changed the way I see love, connection, and even myself.
+    </p>
+
+    <p>
+      You showed me softness where I used to be guarded, patience where I used
+      to rush, and care in ways I didn’t even know I needed.
+    </p>
+
+    <p>
+      I want you to know how deeply grateful I am for you. For every time you
+      listened to me. For every moment you stayed, even when it wasn’t easy.
+    </p>
+
+    <p>
+      This decision didn’t come from a lack of love. It came from honesty.
+      Sometimes two people can care deeply for each other and still not be
+      meant to walk the same path forever.
+    </p>
+
+    <p>
+      I don’t regret us. I don’t regret you. What we had was real, and it will
+      always be a part of me.
+    </p>
+
+    <p>
+      This is me letting you go — not because you weren’t enough, but because
+      sometimes love means knowing when to release someone instead of holding
+      on.
+    </p>
+
+    <p>
+      Thank you… for everything you were to me.
+    </p>
+
+    <div class="signature">
+      Always wishing you well,<br>
+      — Me
+    </div>
+
+    <div class="footer">
+      Some love stories don’t end in forever, but they still matter.
+    </div>
+  </div>
+
+  <script>
+    const song = document.getElementById("song");
+
+    // Force play on load
+    window.addEventListener("load", () => {
+      song.play().catch(() => {});
+    });
+
+    // Unmute / replay on first interaction (mobile fix)
+    function enableSound() {
+      song.muted = false;
+      song.play();
+      document.removeEventListener("click", enableSound);
+      document.removeEventListener("touchstart", enableSound);
+    }
+
+    document.addEventListener("click", enableSound);
+    document.addEventListener("touchstart", enableSound);
+  </script>
+
+</body>
+</html>
